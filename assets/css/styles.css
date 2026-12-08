@@ -856,9 +856,12 @@ video {
   --tw-text-opacity: 1;
   color: rgb(var(--c-muted) / var(--tw-text-opacity, 1));
 }
-/* Ambient side-gutter Soul Motes (home page only, strictly outside the 48rem .page-width column). */
+/* Ambient side-gutter Soul Motes (home page only, strictly outside the 48rem .page-width column).
+     Below lg the gutters are the 1.5rem px-6 edge strips, so fewer, fainter motes with a short fade and little sway. */
 .soul-motes {
-    --m-scale: 1;
+    --m-scale: 0.7;
+    --m-fade: 0.5rem;
+    --m-sway: 0.3;
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -868,18 +871,25 @@ video {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: calc((100vw - 48rem) / 2);
+    width: max(1.5rem, calc((100vw - 48rem) / 2));
     overflow: hidden;
+  }
+@media (min-width: 1024px) {
+    .soul-motes {
+      --m-scale: 1;
+      --m-fade: 2.5rem;
+      --m-sway: 1;
+    }
   }
 .soul-gutter-left {
     left: 0;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
   }
 .soul-gutter-right {
     right: 0;
-    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
-    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
+    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
   }
 .soul-gutter-left .mote {
     left: var(--x);
@@ -1112,6 +1122,9 @@ video {
 .flex-1 {
   flex: 1 1 0%;
 }
+.shrink {
+  flex-shrink: 1;
+}
 .shrink-0 {
   flex-shrink: 0;
 }
@@ -1288,6 +1301,10 @@ video {
 .px-1 {
   padding-left: 0.25rem;
   padding-right: 0.25rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 .py-1 {
   padding-top: 0.25rem;
@@ -1483,7 +1500,7 @@ video {
 
 @keyframes mote-sway {
   0% {
-    transform: translate3d(calc(var(--sw, 12px) * -1), 0, 0) scale(0.92);
+    transform: translate3d(calc(var(--sw, 12px) * var(--m-sway, 1) * -1), 0, 0) scale(0.92);
     opacity: 0.72;
   }
   50% {
@@ -1491,7 +1508,7 @@ video {
     opacity: 1;
   }
   100% {
-    transform: translate3d(var(--sw, 12px), 0, 0) scale(0.94);
+    transform: translate3d(calc(var(--sw, 12px) * var(--m-sway, 1)), 0, 0) scale(0.94);
     opacity: 0.78;
   }
 }

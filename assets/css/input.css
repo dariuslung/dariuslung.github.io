@@ -224,9 +224,12 @@
     @apply inline-block border border-rule px-1.5 py-0.5 font-mono text-xs text-muted;
   }
 
-  /* Ambient side-gutter Soul Motes (home page only, strictly outside the 48rem .page-width column). */
+  /* Ambient side-gutter Soul Motes (home page only, strictly outside the 48rem .page-width column).
+     Below lg the gutters are the 1.5rem px-6 edge strips, so fewer, fainter motes with a short fade and little sway. */
   .soul-motes {
-    --m-scale: 1;
+    --m-scale: 0.7;
+    --m-fade: 0.5rem;
+    --m-sway: 0.3;
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -236,18 +239,25 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: calc((100vw - 48rem) / 2);
+    width: max(1.5rem, calc((100vw - 48rem) / 2));
     overflow: hidden;
+  }
+  @screen lg {
+    .soul-motes {
+      --m-scale: 1;
+      --m-fade: 2.5rem;
+      --m-sway: 1;
+    }
   }
   .soul-gutter-left {
     left: 0;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
   }
   .soul-gutter-right {
     right: 0;
-    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
-    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 2.5rem), transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
+    mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--m-fade)), transparent 100%);
   }
   .soul-gutter-left .mote {
     left: var(--x);
@@ -357,7 +367,7 @@
 
 @keyframes mote-sway {
   0% {
-    transform: translate3d(calc(var(--sw, 12px) * -1), 0, 0) scale(0.92);
+    transform: translate3d(calc(var(--sw, 12px) * var(--m-sway, 1) * -1), 0, 0) scale(0.92);
     opacity: 0.72;
   }
   50% {
@@ -365,7 +375,7 @@
     opacity: 1;
   }
   100% {
-    transform: translate3d(var(--sw, 12px), 0, 0) scale(0.94);
+    transform: translate3d(calc(var(--sw, 12px) * var(--m-sway, 1)), 0, 0) scale(0.94);
     opacity: 0.78;
   }
 }
