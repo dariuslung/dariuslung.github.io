@@ -590,6 +590,14 @@ video {
       0 0 14px rgb(var(--c-signal) / calc(var(--glow) * 0.55)),
       0 0 40px rgb(var(--c-signal) / calc(var(--glow) * 0.35));
   }
+/* The same halo for the hero filigrees and the section dividers. The filigrees are masks, so their
+     drop-shadow sits on a wrapper; a .divider only masks its children, so it takes the filter itself. */
+.ornament-glow,
+  .divider {
+    filter:
+      drop-shadow(0 0 2px rgb(var(--c-signal) / calc(var(--glow) * 0.6)))
+      drop-shadow(0 0 10px rgb(var(--c-signal) / calc(var(--glow) * 0.5)));
+  }
 /* The one page width: nav, main and footer all use it, so their edges line up on every page. */
 .page-width {
   margin-left: auto;
