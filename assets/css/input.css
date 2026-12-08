@@ -39,6 +39,7 @@
     --c-signal: 111 176 208;
     --c-signal-text: 29 91 124;
     --c-on-signal: 21 23 29;
+    --glow: 0.22;
     color-scheme: light;
   }
 
@@ -52,6 +53,7 @@
     --c-signal: 142 201 232;
     --c-signal-text: 158 211 238;
     --c-on-signal: 9 11 16;
+    --glow: 0.55;
     color-scheme: dark;
   }
 
@@ -72,6 +74,14 @@
 }
 
 @layer components {
+  /* Hero title only: a faint, static soul-light halo (strength per theme in --glow). */
+  .title-glow {
+    text-shadow:
+      0 0 2px rgb(var(--c-signal) / calc(var(--glow) * 0.6)),
+      0 0 14px rgb(var(--c-signal) / calc(var(--glow) * 0.55)),
+      0 0 40px rgb(var(--c-signal) / calc(var(--glow) * 0.35));
+  }
+
   /* The one page width: nav, main and footer all use it, so their edges line up on every page. */
   .page-width {
     @apply mx-auto w-full max-w-3xl px-6;
