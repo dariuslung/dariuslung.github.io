@@ -77,13 +77,12 @@ def favicon_shard(bone='#E4DFD0', soul='#8EC9E8', tile='#090B10'):
     parts.append(_diamond(16, 16, 6.6, soul))
     return svg(32, 32, ''.join(parts))
 
-def apple_icon_svg(bone='#E4DFD0', soul='#8EC9E8', tile='#090B10', size=180, width=160):
-    """The full shard with its scrolls, centred on the dark tile, for the 180px Apple touch icon."""
-    h = width * 20 / 44
-    gem = divider_gem(bone, soul)
-    gem = re.sub(r'<svg [^>]*>', f'<svg x="{fmt((size - width) / 2)}" y="{fmt((size - h) / 2)}" width="{fmt(width)}" height="{fmt(h)}" viewBox="0 0 44 20">', gem, count=1)
+def apple_icon_svg(bone='#E4DFD0', soul='#8EC9E8', tile='#090B10', size=180, mark=150):
+    """The favicon shard, padded on the dark tile, for the 180px Apple touch icon, so every icon is the same mark."""
+    shard = favicon_shard(bone, soul, tile)
+    shard = re.sub(r'<svg [^>]*>', f'<svg x="{fmt((size - mark) / 2)}" y="{fmt((size - mark) / 2)}" width="{fmt(mark)}" height="{fmt(mark)}" viewBox="0 0 32 32">', shard, count=1)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">'
-            f'<rect width="{size}" height="{size}" fill="{tile}"/>{gem}</svg>')
+            f'<rect width="{size}" height="{size}" fill="{tile}"/>{shard}</svg>')
 
 # ---- filigree: heraldic scrollwork on a 400x48 canvas, mirrored about x=200 ----
 # Built from tapered strokes (filled outlines that swell and end in points), a strong centre motif,
