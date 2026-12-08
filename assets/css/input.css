@@ -74,6 +74,32 @@
 }
 
 @layer components {
+  /* Home title card: the name, tagline and filigrees keep their desktop proportions at every width.
+     Sizes are fractions of the card's width (576px on desktop: 60px title, 14px tagline, 12/16/16px gaps);
+     the tagline stops shrinking at 11px so it stays readable. The plain values are the fallback without cqi. */
+  .title-card {
+    container-type: inline-size;
+  }
+  .title-card h1 {
+    margin-top: 0.75rem;
+    margin-top: calc(100cqi * 12 / 576);
+    font-size: 3.75rem;
+    font-size: calc(100cqi * 60 / 576);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .title-card .label {
+    margin-top: 1rem;
+    margin-top: calc(100cqi * 16 / 576);
+    font-size: 0.875rem;
+    font-size: max(0.6875rem, calc(100cqi * 14 / 576));
+    line-height: 1.43;
+  }
+  .title-card-gap {
+    margin-top: 1rem;
+    margin-top: calc(100cqi * 16 / 576);
+  }
+
   /* Hero title only: a faint, static soul-light halo (strength per theme in --glow). */
   .title-glow {
     text-shadow:

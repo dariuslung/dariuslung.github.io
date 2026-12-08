@@ -583,6 +583,31 @@ video {
     max-width: 1536px;
   }
 }
+/* Home title card: the name, tagline and filigrees keep their desktop proportions at every width.
+     Sizes are fractions of the card's width (576px on desktop: 60px title, 14px tagline, 12/16/16px gaps);
+     the tagline stops shrinking at 11px so it stays readable. The plain values are the fallback without cqi. */
+.title-card {
+    container-type: inline-size;
+  }
+.title-card h1 {
+    margin-top: 0.75rem;
+    margin-top: calc(100cqi * 12 / 576);
+    font-size: 3.75rem;
+    font-size: calc(100cqi * 60 / 576);
+    line-height: 1;
+    white-space: nowrap;
+  }
+.title-card .label {
+    margin-top: 1rem;
+    margin-top: calc(100cqi * 16 / 576);
+    font-size: 0.875rem;
+    font-size: max(0.6875rem, calc(100cqi * 14 / 576));
+    line-height: 1.43;
+  }
+.title-card-gap {
+    margin-top: 1rem;
+    margin-top: calc(100cqi * 16 / 576);
+  }
 /* Hero title only: a faint, static soul-light halo (strength per theme in --glow). */
 .title-glow {
     text-shadow:
@@ -1130,8 +1155,8 @@ video {
 .max-w-3xl {
   max-width: 48rem;
 }
-.max-w-\[26rem\] {
-  max-width: 26rem;
+.max-w-\[36rem\] {
+  max-width: 36rem;
 }
 .max-w-prose {
   max-width: 65ch;
@@ -1367,10 +1392,6 @@ video {
   font-size: 2.25rem;
   line-height: 2.5rem;
 }
-.text-5xl {
-  font-size: 3rem;
-  line-height: 1;
-}
 .text-base {
   font-size: 1rem;
   line-height: 1.5rem;
@@ -1398,9 +1419,6 @@ video {
 }
 .leading-relaxed {
   line-height: 1.625;
-}
-.leading-tight {
-  line-height: 1.25;
 }
 .tracking-tight {
   letter-spacing: -0.025em;
@@ -1592,16 +1610,8 @@ video {
     grid-column: span 3 / span 3;
   }
 
-  .sm\:inline {
-    display: inline;
-  }
-
   .sm\:w-24 {
     width: 6rem;
-  }
-
-  .sm\:max-w-\[36rem\] {
-    max-width: 36rem;
   }
 
   .sm\:grid-cols-\[1fr_1fr_auto\] {
@@ -1632,11 +1642,6 @@ video {
     padding: 1.5rem;
   }
 
-  .sm\:text-6xl {
-    font-size: 3.75rem;
-    line-height: 1;
-  }
-
   .sm\:text-base {
     font-size: 1rem;
     line-height: 1.5rem;
@@ -1645,15 +1650,6 @@ video {
   .sm\:text-lg {
     font-size: 1.125rem;
     line-height: 1.75rem;
-  }
-
-  .sm\:text-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .sm\:leading-none {
-    line-height: 1;
   }
 }
 
