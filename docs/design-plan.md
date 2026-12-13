@@ -20,20 +20,21 @@ Move `dariuslung.github.io` off the generic Tailwind card look and onto a calm, 
 
 ### Colour
 
-| Token | Light (parchment) | Dark (Hallownest abyss) | Use |
-| :--- | :--- | :--- | :--- |
-| `paper` (bg) | `#E9E2CE` | `#090B10` | Page background |
-| `surface` | `#F4EEDD` | `#10141C` | Cards, panels |
-| `ink` (text) | `#15171D` | `#E4DFD0` (bone) | Body text |
-| `muted` | `#5C5748` | `#98A0B0` | Secondary text, labels |
-| `rule` | `#CBC1A5` | `#1F2735` | Dividers, panel borders |
-| `rule-strong` | `#7F775F` | `#5B6A82` | Control borders, ornaments (3:1 or better) |
-| `signal` (accent fill) | `#6FB0D0` | `#8EC9E8` (soul blue) | Fills such as the primary button |
-| `signal-text` | `#1D5B7C` | `#9ED3EE` | Accent text, links, focus rings, hover glow |
-| `on-signal` | `#15171D` | `#090B10` | Text on `signal` fills |
+> **Revision (dark-only).** The parchment light theme and the theme toggle were removed: every glow, mote and icon was tuned for the abyss and read as a weaker copy on parchment, and each change had to be designed and checked twice. The tokens below are the only values; the phase notes further down that mention light mode, `.dark` or the toggle are history.
 
-- Measured contrast: body text 13.9:1 or better, muted 5.6:1 or better, accent text 5.7:1 or better, control borders 3.3:1 or better, in both themes. Re-check any new pairing.
-- The light theme's pale `signal` fill is only 1.9:1 against parchment, so `.btn-primary` gets a `signal-text` border.
+| Token | Value (Hallownest abyss) | Use |
+| :--- | :--- | :--- |
+| `paper` (bg) | `#090B10` | Page background |
+| `surface` | `#10141C` | Cards, panels |
+| `ink` (text) | `#E4DFD0` (bone) | Body text |
+| `muted` | `#98A0B0` | Secondary text, labels |
+| `rule` | `#1F2735` | Dividers, panel borders |
+| `rule-strong` | `#5B6A82` | Control borders, ornaments (3:1 or better) |
+| `signal` (accent fill) | `#8EC9E8` (soul blue) | Fills such as the primary button |
+| `signal-text` | `#9ED3EE` | Accent text, links, focus rings, hover glow |
+| `on-signal` | `#090B10` | Text on `signal` fills |
+
+- Measured contrast: body text 13.9:1 or better, muted 5.6:1 or better, accent text 5.7:1 or better, control borders 3.3:1 or better. Re-check any new pairing.
 - **One accent sitewide.** Spotify green `#1DB954` appears only inside the Spotify sorter.
 
 ### Ornament
@@ -175,7 +176,7 @@ Section headers use small mono indices (`01`, `02`, `03`) as the only typographi
    ```
 2. **Commit `assets/css/styles.css`.** It's checked in and there is no CI build, so if it isn't rebuilt and committed the live site breaks without any error.
 3. **Lighthouse** (mobile) on `/`, `/tools`, `/tools/weighted-rng.html`, `/tools/spotify-sorter/`. Target ≥ 95 for Performance and Accessibility.
-4. **Contrast**: check every text/background pair from the token table in both themes. AA is required.
+4. **Contrast**: check every text/background pair from the token table. AA is required.
 5. **Keyboard-only pass**: tab through every page. Every interactive element must show a visible focus ring and nothing should depend on hover.
 6. **Reduced motion**: enable it in the OS or DevTools and confirm the press effect is off.
 7. **Widths**: 360px, 768px, 1280px. No horizontal scroll, and the contact grid wraps cleanly.

@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <meta name="color-scheme" content="light dark"/>
+    <meta name="color-scheme" content="dark"/>
+    <meta name="theme-color" content="#090B10"/>
     {% assign page_title = site.title %}
     {% unless page.url == '/' %}{% assign page_title = page.title | append: ' | ' | append: site.title %}{% endunless %}
     {% assign page_description = page.description | default: site.description %}
@@ -28,14 +29,6 @@
     <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ '/assets/fonts/cinzel-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
-
-    <script>
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark')
-        } else {
-            document.documentElement.classList.remove('dark')
-        }
-    </script>
 </head>
 <body class="min-h-screen flex flex-col">
     {% if page.ambient_motes %}

@@ -10,7 +10,6 @@ module.exports = {
     './*.md',
     './assets/js/**/*.js'
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {

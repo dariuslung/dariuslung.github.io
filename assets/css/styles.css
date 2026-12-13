@@ -500,22 +500,8 @@ video {
   display: none;
 }
   /* Colour tokens as space-separated RGB so Tailwind opacity modifiers work. */
-  /* Parchment (light) and Hallownest abyss (dark). Names stay stable; only the values change per theme. */
+  /* Hallownest abyss: the site is dark-only. */
   :root {
-    --c-paper: 233 226 206;
-    --c-surface: 244 238 221;
-    --c-ink: 21 23 29;
-    --c-muted: 92 87 72;
-    --c-rule: 203 193 165;
-    --c-rule-strong: 127 119 95;
-    --c-signal: 111 176 208;
-    --c-signal-text: 29 91 124;
-    --c-on-signal: 21 23 29;
-    --glow: 0.22;
-    color-scheme: light;
-  }
-
-  .dark {
     --c-paper: 9 11 16;
     --c-surface: 16 20 28;
     --c-ink: 228 223 208;
@@ -538,7 +524,7 @@ video {
     counter-reset: section;
 }
 
-  /* signal-text rather than signal: the light theme's pale fill is under 3:1 on parchment. */
+  /* signal-text, the brighter soul-blue, for accent text, links and focus rings. */
   /* Trajan-style capitals for headings, like the Hollow Knight logotype. */
   h1, h2, h3 {
   font-family: Cinzel, "Trajan Pro", Georgia, serif;
@@ -608,7 +594,7 @@ video {
     margin-top: 1rem;
     margin-top: calc(100cqi * 16 / 576);
   }
-/* Hero title only: a faint, static soul-light halo (strength per theme in --glow). */
+/* Hero title only: a faint, static soul-light halo (strength in --glow). */
 .title-glow {
     text-shadow:
       0 0 2px rgb(var(--c-signal) / calc(var(--glow) * 0.6)),
@@ -763,12 +749,6 @@ video {
   color: rgb(var(--c-on-signal) / var(--tw-text-opacity, 1));
 }
 .btn-danger {
-  --tw-border-opacity: 1;
-  border-color: rgb(185 28 28 / var(--tw-border-opacity, 1));
-  --tw-text-opacity: 1;
-  color: rgb(185 28 28 / var(--tw-text-opacity, 1));
-}
-.dark .btn-danger {
   --tw-border-opacity: 1;
   border-color: rgb(248 113 113 / var(--tw-border-opacity, 1));
   --tw-text-opacity: 1;
@@ -951,28 +931,14 @@ video {
     animation: mote-sway var(--swd, 8s) ease-in-out var(--swdel, 0s) infinite alternate;
   }
 .mote-signal {
-    --m-tone: var(--c-signal-text);
-  }
-.dark .mote-signal {
     --m-tone: var(--c-signal);
   }
 .mote-bone {
-    --m-tone: var(--c-muted);
-  }
-.dark .mote-bone {
     --m-tone: var(--c-ink);
   }
 .mote-orb {
     width: var(--sz, 9px);
     height: var(--sz, 9px);
-    background: radial-gradient(
-      circle,
-      rgb(var(--m-tone) / 0.95) 0%,
-      rgb(var(--m-tone) / 0.65) 35%,
-      transparent 60%
-    );
-  }
-.dark .mote-orb {
     background: radial-gradient(
       circle,
       rgb(var(--m-tone) / 1) 0%,
@@ -985,8 +951,6 @@ video {
     position: relative;
     width: calc(var(--sz, 5px) * 2.6);
     height: calc(var(--sz, 5px) * 4.2);
-  }
-.dark .mote-gem {
     background: radial-gradient(
       ellipse at center,
       rgb(var(--m-tone) / 0.38) 0%,
@@ -1432,17 +1396,17 @@ video {
 .tracking-widest {
   letter-spacing: 0.1em;
 }
-.text-\[\#0a66c2\] {
+.text-\[\#5aa3e8\] {
   --tw-text-opacity: 1;
-  color: rgb(10 102 194 / var(--tw-text-opacity, 1));
+  color: rgb(90 163 232 / var(--tw-text-opacity, 1));
 }
-.text-\[\#1877f2\] {
+.text-\[\#5b9cf5\] {
   --tw-text-opacity: 1;
-  color: rgb(24 119 242 / var(--tw-text-opacity, 1));
+  color: rgb(91 156 245 / var(--tw-text-opacity, 1));
 }
-.text-\[\#e1306c\] {
+.text-\[\#f0678f\] {
   --tw-text-opacity: 1;
-  color: rgb(225 48 108 / var(--tw-text-opacity, 1));
+  color: rgb(240 103 143 / var(--tw-text-opacity, 1));
 }
 .text-ink {
   --tw-text-opacity: 1;
@@ -1587,21 +1551,6 @@ video {
 
 .hover\:opacity-80:hover {
   opacity: 0.8;
-}
-
-.dark\:text-\[\#5aa3e8\]:is(.dark *) {
-  --tw-text-opacity: 1;
-  color: rgb(90 163 232 / var(--tw-text-opacity, 1));
-}
-
-.dark\:text-\[\#5b9cf5\]:is(.dark *) {
-  --tw-text-opacity: 1;
-  color: rgb(91 156 245 / var(--tw-text-opacity, 1));
-}
-
-.dark\:text-\[\#f0678f\]:is(.dark *) {
-  --tw-text-opacity: 1;
-  color: rgb(240 103 143 / var(--tw-text-opacity, 1));
 }
 
 @media (min-width: 640px) {
